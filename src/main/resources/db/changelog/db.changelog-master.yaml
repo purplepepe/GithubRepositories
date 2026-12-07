@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-repository-details-table.yaml
+      relativeToChangelogFile: true
