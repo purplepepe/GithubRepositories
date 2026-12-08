@@ -39,4 +39,10 @@ public class RepositoryDetails {
         return new RepositoryDetails(null, githubRepository.fullName(), githubRepository.description(),
                 githubRepository.cloneUrl(), githubRepository.stargazersCount(), githubRepository.createdAt());
     }
+
+    public void update(GithubRepositoryDto githubRepository){
+        this.description = githubRepository.description();
+        this.cloneUrl = githubRepository.cloneUrl();
+        this.stars = githubRepository.stargazersCount();
+    }
 }

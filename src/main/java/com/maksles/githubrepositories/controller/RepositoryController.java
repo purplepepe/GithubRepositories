@@ -27,4 +27,17 @@ public class RepositoryController {
                                                @PathVariable("repository-name") String repositoryName) {
         return repositoryMapper.toDto(repositoryService.saveRepository(owner, repositoryName));
     }
+
+    @PutMapping("/{owner}/{repository-name}")
+    public RepositoryDetailsDto updateRepository(@PathVariable("owner") String owner,
+                                                 @PathVariable("repository-name") String repositoryName) {
+        return repositoryMapper.toDto(repositoryService.updateRepository(owner, repositoryName));
+    }
+
+    @DeleteMapping("/{owner}/{repository-name}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteRepository(@PathVariable("owner") String owner,
+                                 @PathVariable("repository-name") String repositoryName) {
+        repositoryService.deleteRepository(owner, repositoryName);
+    }
 }

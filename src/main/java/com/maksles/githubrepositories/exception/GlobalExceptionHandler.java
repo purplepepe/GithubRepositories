@@ -25,7 +25,7 @@ public class GlobalExceptionHandler {
         return new ErrorDto(exception.getMessage());
     }
 
-    // GitHub nie odpowiedział mimo ponowień (timeout albo 502/503/504)
+    // GitHub nie odpowiedział mimo ponowień timeout dla 503
     @ExceptionHandler(RetryableException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public ErrorDto handleUnavailable(RetryableException exception) {

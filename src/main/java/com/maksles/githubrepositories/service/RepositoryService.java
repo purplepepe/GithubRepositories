@@ -31,9 +31,19 @@ public class RepositoryService {
     // szczegóły tylko z lokalnej bazy, bez wołania GitHuba
     @Transactional(readOnly = true)
     public RepositoryDetails getLocalRepository(String owner, String repositoryName) {
-        String fullName = toFullName(owner, repositoryName);
-        return repositoryDetailsRepository.findByFullNameIgnoreCase(fullName)
-                .orElseThrow(() -> new LocalRepositoryNotFoundException(fullName));
+        return findLocalRepositoryOrThrow(owner, repositoryName);
+    }
+
+    public RepositoryDetails updateRepository(String owner, String repositoryName) {
+        RepositoryDetails repositoryDetails = findLocalRepositoryOrThrow(owner, repositoryName);
+        GithubRepositoryDto githubRepository = githubClient.getRepository(owner, repositoryName);
+        repositoryDetails.update(githubRepository);
+        return repositoryDetailsRepository.save(repositoryDetails);
+    }
+
+    @Transactional
+    public void deleteRepository(String owner, String repositoryName) {
+        repositoryDetailsRepository.delete(findLocalRepositoryOrThrow(owner, repositoryName));
     }
 
     // sprawdzamy w bazie przed wołaniem GitHuba - oszczędzamy limit zapytań
@@ -41,6 +51,12 @@ public class RepositoryService {
         if (repositoryDetailsRepository.existsByFullNameIgnoreCase(fullName)) {
             throw new RepositoryAlreadySavedException(fullName);
         }
+    }
+
+    private RepositoryDetails findLocalRepositoryOrThrow(String owner, String repositoryName) {
+        String fullName = toFullName(owner, repositoryName);
+        return repositoryDetailsRepository.findByFullNameIgnoreCase(fullName)
+                .orElseThrow(() -> new LocalRepositoryNotFoundException(fullName));
     }
 
     private String toFullName(String owner, String repositoryName) {

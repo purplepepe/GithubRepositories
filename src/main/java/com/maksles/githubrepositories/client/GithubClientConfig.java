@@ -6,8 +6,8 @@ import feign.codec.ErrorDecoder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
-// konfiguracja tylko dla GithubClient (podpięta przez configuration = ... w @FeignClient)
-// celowo bez @Configuration - inaczej ustawienia obejmą wszystkich klientów Feign
+// konfiguracja tylko dla GithubClient
+// celowo bez @Configuration inaczej ustawienia obejmą wszystkich klientów Feign
 public class GithubClientConfig {
 
     //decyduje które błędy są ponawiane
@@ -16,7 +16,7 @@ public class GithubClientConfig {
         return new GithubErrorDecoder();
     }
 
-    // maks. 3 próby, odstęp od 100 ms rosnący do 1 s
+    // decyduje jak ponawiać, ile razy i z jakimi odstępami
     @Bean
     public Retryer githubRetryer(@Value("${github.retry.period}") long period,
                                  @Value("${github.retry.max-period}") long maxPeriod,
