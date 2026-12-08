@@ -7,7 +7,8 @@ import feign.Response;
 import feign.RetryableException;
 import feign.codec.ErrorDecoder;
 
-// decyduje, na jaki wyjątek zamienić odpowiedź z kodem błędu
+// zamienia odpowiedź HTTP z kodem błędu na odpowiedni wyjątek
+// retry wykona się tylko wtedy, gdy zwrócimy RetryableException
 public class GithubErrorDecoder implements ErrorDecoder {
 
     @Override
@@ -20,8 +21,8 @@ public class GithubErrorDecoder implements ErrorDecoder {
             return new GithubRateLimitException();
         }
         FeignException exception = FeignException.errorStatus(methodKey, response);
-        if (status == 502 || status == 503 || status == 504) {
-            // błąd chwilowy - RetryableException pozwala Retryerowi ponowić zapytanie
+        if (status == 503) {
+            // błąd chwilowy: RetryableException pozwala Retryerowi ponowić zapytanie
             return new RetryableException(status, "GitHub is temporarily unavailable",
                     response.request().httpMethod(), exception, (Long) null, response.request());
         }

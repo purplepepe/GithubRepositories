@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 // celowo bez @Configuration - inaczej ustawienia obejmą wszystkich klientów Feign
 public class GithubClientConfig {
 
+    //decyduje które błędy są ponawiane
     @Bean
     public ErrorDecoder githubErrorDecoder() {
         return new GithubErrorDecoder();
@@ -17,8 +18,10 @@ public class GithubClientConfig {
 
     // maks. 3 próby, odstęp od 100 ms rosnący do 1 s
     @Bean
-    public Retryer githubRetryer() {
-        return new Retryer.Default(100, 1000, 3);
+    public Retryer githubRetryer(@Value("${github.retry.period}") long period,
+                                 @Value("${github.retry.max-period}") long maxPeriod,
+                                 @Value("${github.retry.max-attempts}") int maxAttempts) {
+        return new Retryer.Default(period, maxPeriod, maxAttempts);
     }
 
     // nagłówki zalecane przez dokumentację GitHuba + token, jeśli jest ustawiony
