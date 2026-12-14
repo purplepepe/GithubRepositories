@@ -16,4 +16,8 @@ public interface RepositoryMapper {
 
     // encja z bazy -> nasze DTO, wszystkie pola mają te same nazwy
     RepositoryDetailsDto toDto(RepositoryDetails repositoryDetails);
+
+    // encja z bazy -> format GitHuba, używane przez fallback klienta
+    @Mapping(source = "stars", target = "stargazersCount")
+    GithubRepositoryDto toGithubDto(RepositoryDetails repositoryDetails);
 }
