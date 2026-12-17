@@ -42,6 +42,11 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-openfeign</artifactId>
 		</dependency>
+		<!-- Circuit Breaker uruchamia fallback, gdy GitHub nie odpowiada -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+		</dependency>
 		<!-- JPA + Hibernate: zapis encji do bazy -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

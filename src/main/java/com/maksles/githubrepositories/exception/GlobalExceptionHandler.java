@@ -1,8 +1,6 @@
 package com.maksles.githubrepositories.exception;
 
 import com.maksles.githubrepositories.dto.ErrorDto;
-import feign.FeignException;
-import feign.RetryableException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -19,24 +17,11 @@ public class GlobalExceptionHandler {
         return new ErrorDto(exception.getMessage());
     }
 
-    @ExceptionHandler(GithubRateLimitException.class)
+    // Github nie odpowiada, a fallback nie znalazł repozytorium w lokalnej bazie
+    @ExceptionHandler(GithubUnavailableException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
-    public ErrorDto handleRateLimit(GithubRateLimitException exception) {
+    public ErrorDto handleGithubUnavailable(GithubUnavailableException exception) {
         return new ErrorDto(exception.getMessage());
-    }
-
-    // GitHub nie odpowiedział mimo ponowień timeout dla 503
-    @ExceptionHandler(RetryableException.class)
-    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
-    public ErrorDto handleUnavailable(RetryableException exception) {
-        return new ErrorDto("GitHub is unavailable, try again later");
-    }
-
-    // inny nieoczekiwany błąd z GitHuba
-    @ExceptionHandler(FeignException.class)
-    @ResponseStatus(HttpStatus.BAD_GATEWAY)
-    public ErrorDto handleGithubError(FeignException exception) {
-        return new ErrorDto("Unexpected error from GitHub API");
     }
 
     // repozytorium nie zostało jeszcze zapisane w lokalnej bazie
@@ -53,7 +38,7 @@ public class GlobalExceptionHandler {
         return new ErrorDto(exception.getMessage());
     }
 
-    // dwa równoczesne zapisy tego samego repozytorium - zatrzymał je UNIQUE w bazie
+    // dwa równoczesne zapisy tego samego repo - zatrzymał je UNIQUE w bazie
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorDto handleDataIntegrity(DataIntegrityViolationException exception) {
