@@ -37,6 +37,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- Actuator: endpointy do monitorowania aplikacji (health, metryki, info) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
 		<!-- OpenFeign: deklaratywny klient HTTP do wołania API GitHuba -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
